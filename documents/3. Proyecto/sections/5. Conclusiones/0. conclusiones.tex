@@ -1,0 +1,25 @@
+\newpage
+\section{\ Conclusiones y Trabajo Futuro} \label{sec:future}
+
+El presente trabajo buscaba encontrar el impacto del uso de SYCL en cálculos científicos como el campo de dinámica de fluidos, para poner a prueba tecnologías de código abierto en contextos científicos.
+
+Con este fin, se migró una base de código basada en CUDA, del algoritmo RK4 para visualización de Streamlines, Streaklines y Pathlines, a dos plataformas de computación heterogénea y de alto rendimiento como son HIP y SYCL. Que cumplen con el propósito de ser usadas como punto de referencia en un estudio experimental.
+
+De la misma manera, se diseñó e implementó un sistema de pruebas con variables controladas, de magnitud computacional ascendente para observar los comportamientos de las diferentes plataformas bajo cargas diferentes, ya sea en términos de tiempo, uso de memoria y en rendimiento computacional.
+
+Se ejecutó este sistema de pruebas usando el clúster Guane de la Universidad, haciendo uso de nodos Exadell (AMD) y Felix (NVIDIA), para un total de 4 pruebas.
+
+Finalmente, se recopilaron los resultados y se procesaron de tal forma que se observe los fuertes y las falencias de cada plataforma. Que fue logrado en gran proporción, con la excepción de la falta de datos de pérdida de memoria en las pruebas ejecutadas en Felix, que debido a factores de, edad de la arquitectura, configuración del clúster o simplemente la herramienta de medida, devuelven valores nulos.
+
+Tras el análisis de las pruebas cuantitativas y cualitativas del proceso de migración, se determinó que una implementación nativa de SYCL no solamente usa más memoria tanto en bytes como en llamadas a free y alloc, sino que también pierde más memoria, en el caso de Felix, y tiene mayor tiempo de ejecución para todas las combinaciones de parámetros iniciales (nsteps y nseeds). Así como mayor intensidad aritmética y rendimiento usando SYCL en ambas GPU. El análisis roofline permitió determinar también que RK4 está limitado por memoria y no por procesador.
+
+Es también un factor a consideración la falta de herramientas propias de SYCL, de migración de código, durante el desarrollo se evidenció una mayor facilidad de la migración entre plataformas usando herramientas propias de las mismas, sobre la dificultad de aprender un nuevo paradigma para ejecutar el código en otra arquitectura de GPU.
+
+Se recomienda la realización de pruebas más extensas, especialmente en el ámbito del uso de memoria, explorar las capacidades de SYCL en la optimización del uso de memoria y de operaciones de punto flotante, con el objetivo de mejorar la eficiencia y eficacia de la plataforma durante la ejecución de algoritmos de dinámica de fluidos computacional.
+
+
+
+
+% 1. Implementar Lexical como algo más gráfico, 
+% 2. Looker custom comparators
+% 3. Live Update the desired state

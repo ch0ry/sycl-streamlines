@@ -1,0 +1,5 @@
+Type,Name,Time(%),Time,Calls,Avg,Min,Max
+Range:,cub::DeviceFor::Bulk,100.0,8976.139666666668,2.0,4488.069666666667,27.848333333333333,8948.291333333334
+GPU activities,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, long, thrust::THRUST_200500_520_NS::cuda_cub::__tabulate::functor<thrust::THRUST_200500_520_NS::detail::normal_iterator<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>>, seed_generator, long>>(long, integrator_rk4)",62.77940433333333,6.8373333333333335,1.0,6.8373333333333335,6.8373333333333335,6.8373333333333335
+GPU activities,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, unsigned long, thrust::THRUST_200500_520_NS::cuda_cub::__uninitialized_fill::functor<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>, integrator_rk4>>(unsigned long, integrator_rk4)",37.22059566666667,4.053666666666667,1.0,4.053666666666667,4.053666666666667,4.053666666666667
+API calls,cudaLaunchKernel,100.0,120.13799999999999,2.0,60.068999999999996,20.764333333333333,99.37366666666667

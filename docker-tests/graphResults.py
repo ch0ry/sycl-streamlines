@@ -1,33 +1,47 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
 
-hip = pd.read_csv("hip/results/results.csv")
-sycl = pd.read_csv("sycl/results/results.csv")
-cuda = pd.read_csv("cuda/results/results.csv")
+sycl = pd.read_csv("sycl/results/resultsCUDA.csv")
+hip = pd.read_csv("cuda/results/results.csv")
 
+print(sycl.groupby(["nsteps", "nseeds"]))
 
-# for row in pd.read_csv("resultsHIP.csv"):
+sycl = sycl.groupby(["nsteps", "nseeds"])["rk4"].mean().reset_index()
+hip = hip.groupby(["nsteps", "nseeds"])["rk4"].mean().reset_index()
 
-hip_rk4 = hip[hip["test"] == "rk4"]
+syclSteps = sycl[sycl["nsteps"] == 1000]
+syclSeeds = sycl[sycl["nseeds"] == 10000]
 
-sycl_rk4 = sycl[sycl["test"] == "rk4"]
+hipSteps = hip[hip["nsteps"] == 1000]
+hipSeeds = hip[hip["nseeds"] == 10000]
 
-cuda_rk4 = cuda[cuda["test"] == "rk4"]
+plt.plot(syclSteps["nseeds"], syclSteps["rk4"], label="SYCL")
+plt.plot(hipSteps["nseeds"], hipSteps["rk4"], label="CUDA")
 
-print(sycl_rk4.columns)
-
-plt.plot(sycl_rk4[" amount"], sycl_rk4[" time_elapsed"], label="SYCL")
-plt.plot(hip_rk4[" amount"], hip_rk4[" time_elapsed"], label="HIP")
-plt.plot(cuda_rk4[" amount"], cuda_rk4[" time_elapsed"], label="CUDA")
-
-plt.xlabel("nsteps*nseeds")
+plt.xlabel("nseeds")
 plt.ylabel("time elapsed (ms)")
-plt.title("HIP vs SYCL (RK4 only)")
+plt.title("CUDA vs SYCL (RK4 only)")
 plt.legend()
 plt.grid(True)
 
 plt.savefig(
-    "syclvhip.png", dpi=300, bbox_inches="tight"
+    "cudavsyclseeds.png", dpi=300, bbox_inches="tight"
 )  # Saves as a high-resolution PNG file
 
-plt.show()
+plt.clf()
+
+
+plt.plot(syclSeeds["nsteps"], syclSeeds["rk4"], label="SYCL")
+plt.plot(hipSeeds["nsteps"], hipSeeds["rk4"], label="CUDA")
+
+plt.xlabel("nsteps")
+plt.ylabel("time elapsed (ms)")
+plt.title("CUDA vs SYCL (RK4 only)")
+plt.legend()
+plt.grid(True)
+
+plt.savefig(
+    "cudavsyclsteps.png", dpi=300, bbox_inches="tight"
+)  # Saves as a high-resolution PNG file

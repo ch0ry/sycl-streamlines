@@ -1,0 +1,6 @@
+SrcMemType,DstMemType,Device,Name,Duration,Grid X,Grid Y,Grid Z,Block X,Block Y,Block Z,Registers Per Thread,Static SMem,Dynamic SMem,Size,Throughput,Context,Stream
+Pinned,Device,NVIDIA GeForce GTX TITAN X (0),[CUDA memcpy HtoD],16407.821,,,,,,,,,,48.0,2.856870333333333,2.0,22.0
+,,NVIDIA GeForce GTX TITAN X (0),_Z13__acpp_kernelIZZN10hdf5_fieldC1ERN7hipsycl4sycl5queueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlRNS2_7handlerEE_clESE_EUlNS2_2idILi1EEEE_Evv,469.4823333333334,32768.0,1.0,1.0,128.0,1.0,1.0,12.0,0.0,0.0,,,2.0,24.0
+,,NVIDIA GeForce GTX TITAN X (0),_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE_clES3_EUlNS1_2idILi1EEEE_Evv,7.819333333333333,79.0,1.0,1.0,128.0,1.0,1.0,22.0,0.0,0.0,,,2.0,25.0
+Device,Pageable,NVIDIA GeForce GTX TITAN X (0),[CUDA memcpy DtoH],97.77745833333343,,,,,,,,,,0.3051760000000233,3.0480232638333735,2.0,22.5
+,,NVIDIA GeForce GTX TITAN X (0),_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE0_clES3_EUlNS1_2idILi1EEEE_Evv,16.098176755044182,79.0,1.0,1.0,128.0,1.0,1.0,62.0,0.0,0.0,,,2.0,24.499749874937468

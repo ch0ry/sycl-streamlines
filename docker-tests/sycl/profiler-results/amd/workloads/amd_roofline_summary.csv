@@ -1,0 +1,20 @@
+steps,seeds,kernel,ai,gflops,bound,n_repeats
+1000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.035018999109881,167.40978542951362,Memory-bound,6
+1000,20000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.128592478950612,307.4964414415396,Memory-bound,3
+1000,30000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.140901824144122,449.04939673460416,Memory-bound,3
+1000,40000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.174365003493272,587.7830428545691,Memory-bound,3
+1000,50000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.192321773025185,722.2591649259513,Memory-bound,3
+1000,60000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.164354700094791,845.3135655707807,Memory-bound,3
+1000,70000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.10813244194669,958.5785446485515,Memory-bound,3
+1000,80000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),7.039652870789501,1067.2740307612828,Memory-bound,3
+1000,90000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),6.968476383965015,1173.94600165529,Memory-bound,3
+1000,100000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),6.80309483730399,1270.7636911561387,Memory-bound,3
+2000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),6.122197490859889,139.62701647241875,Memory-bound,3
+3000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.81026912594105,129.69658184911845,Memory-bound,3
+4000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.65097752046648,123.95378310188389,Memory-bound,3
+5000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.554503703030375,121.35701320024313,Memory-bound,3
+6000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.489424263805684,120.16197919931777,Memory-bound,3
+7000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.442518168459509,118.62308773085823,Memory-bound,3
+8000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.40721447732398,116.1594549963539,Memory-bound,3
+9000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.379386753488406,116.97556135599282,Memory-bound,3
+10000,10000,void __acpp_kernel<main::{lambda(hipsycl::sycl::handler&)#2}::operator()(hipsycl::sycl::handler&) const::{lambda(hipsycl::sycl::id<1>)#1}>(),5.357252733671184,117.01878965873468,Memory-bound,3

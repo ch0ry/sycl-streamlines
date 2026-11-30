@@ -1,0 +1,50 @@
+==2181== NVPROF is profiling process 2181, command: ./streamlines --nseeds 80000 --dt 0.002 --id 58
+==2181== Profiling application: ./streamlines --nseeds 80000 --dt 0.002 --id 58
+==2181== Profiling result:
+"Type","Time(%)","Time","Calls","Avg","Min","Max","Name"
+,%,ms,,ms,ms,ms,
+"GPU activities",68.888037,952.533770,999,0.953487,0.017568,50.371322,"_ZN3cub17CUB_200500_520_NS6detail8for_each13static_kernelINS2_12policy_hub_t12policy_350_tElNS2_12op_wrapper_tIlZ4mainEUlRT_E_N6thrust20THRUST_200500_520_NS6detail15normal_iteratorINSB_10device_ptrI14integrator_rk4EEEEEEEEvT0_T1_"
+"GPU activities",28.422900,393.011224,1000,0.393011,0.388680,0.414666,"[CUDA memcpy DtoH]"
+"GPU activities",2.686610,37.148494,1,37.148494,37.148494,37.148494,"[CUDA memcpy HtoA]"
+"GPU activities",0.001365,0.018880,1,0.018880,0.018880,0.018880,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, long, thrust::THRUST_200500_520_NS::cuda_cub::__tabulate::functor<thrust::THRUST_200500_520_NS::detail::normal_iterator<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>>, seed_generator, long>>(long, integrator_rk4)"
+"GPU activities",0.001088,0.015040,1,0.015040,0.015040,0.015040,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, unsigned long, thrust::THRUST_200500_520_NS::cuda_cub::__uninitialized_fill::functor<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>, integrator_rk4>>(unsigned long, integrator_rk4)"
+"API calls",50.285635,1333.581116,2001,0.666457,0.005194,70.856970,"cudaStreamSynchronize"
+"API calls",40.404177,1071.523647,1000,1.071523,1.043442,4.159958,"cudaMemcpyAsync"
+"API calls",6.485318,171.991407,1,171.991407,171.991407,171.991407,"cudaMalloc3DArray"
+"API calls",1.413147,37.476826,1,37.476826,37.476826,37.476826,"cudaMemcpy3D"
+"API calls",0.935100,24.798959,1001,0.024774,0.019462,1.649961,"cudaLaunchKernel"
+"API calls",0.329454,8.737158,1,8.737158,8.737158,8.737158,"cudaFuncGetAttributes"
+"API calls",0.052618,1.395440,10012,0.000139,0.000113,0.009275,"cudaGetLastError"
+"API calls",0.035982,0.954238,1002,0.000952,0.000620,0.014748,"cudaGetDevice"
+"API calls",0.020380,0.540477,228,0.002370,0.000137,0.122714,"cuDeviceGetAttribute"
+"API calls",0.018499,0.490607,1,0.490607,0.490607,0.490607,"cudaMalloc"
+"API calls",0.008346,0.221336,1001,0.000221,0.000193,0.000657,"cudaPeekAtLastError"
+"API calls",0.007879,0.208961,1,0.208961,0.208961,0.208961,"cudaFree"
+"API calls",0.001508,0.039985,2,0.019992,0.010469,0.029516,"cuDeviceGetName"
+"API calls",0.001230,0.032620,1,0.032620,0.032620,0.032620,"cudaCreateTextureObject"
+"API calls",0.000492,0.013043,2,0.006521,0.003798,0.009245,"cuDeviceGetPCIBusId"
+"API calls",0.000060,0.001596,2,0.000798,0.000394,0.001202,"cuDeviceTotalMem"
+"API calls",0.000058,0.001545,3,0.000515,0.000277,0.000908,"cuDeviceGetCount"
+"API calls",0.000049,0.001311,4,0.000327,0.000152,0.000745,"cuDeviceGet"
+"API calls",0.000034,0.000914,2,0.000457,0.000278,0.000636,"cuDeviceGetUuid"
+"API calls",0.000017,0.000459,1,0.000459,0.000459,0.000459,"cuModuleGetLoadingMode"
+"API calls",0.000017,0.000447,1,0.000447,0.000447,0.000447,"cudaGetDeviceCount"
+
+==2181== NVTX result:
+==2181==   Thread "<unnamed>" (id = 2102747136)
+==2181==     Domain "CCCL"
+==2181==       Range "cub::DeviceFor::Bulk"
+"Type","Time(%)","Time","Calls","Avg","Min","Max","Name"
+,%,us,,us,us,us,
+"Range:",100.000000,8897.128000,2,4448.564000,27.684000,8869.444000,"cub::DeviceFor::Bulk"
+"GPU activities",55.660377,18.880000,1,18.880000,18.880000,18.880000,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, long, thrust::THRUST_200500_520_NS::cuda_cub::__tabulate::functor<thrust::THRUST_200500_520_NS::detail::normal_iterator<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>>, seed_generator, long>>(long, integrator_rk4)"
+"GPU activities",44.339623,15.040000,1,15.040000,15.040000,15.040000,"void cub::CUB_200500_520_NS::detail::for_each::static_kernel<cub::CUB_200500_520_NS::detail::for_each::policy_hub_t::policy_350_t, unsigned long, thrust::THRUST_200500_520_NS::cuda_cub::__uninitialized_fill::functor<thrust::THRUST_200500_520_NS::device_ptr<integrator_rk4>, integrator_rk4>>(unsigned long, integrator_rk4)"
+"API calls",100.000000,126.041000,2,63.020000,20.577000,105.464000,"cudaLaunchKernel"
+
+==2181==       Range "cub::DeviceFor::ForEachN"
+"Type","Time(%)","Time","Calls","Avg","Min","Max","Name"
+,%,ms,,us,us,ms,
+"Range:",100.000000,32.515729,999,32.548000,25.818000,1.666270,"cub::DeviceFor::ForEachN"
+"GPU activities",100.000000,952.533770,999,953.487000,17.568000,50.371322,"_ZN3cub17CUB_200500_520_NS6detail8for_each13static_kernelINS2_12policy_hub_t12policy_350_tElNS2_12op_wrapper_tIlZ4mainEUlRT_E_N6thrust20THRUST_200500_520_NS6detail15normal_iteratorINSB_10device_ptrI14integrator_rk4EEEEEEEEvT0_T1_"
+"API calls",100.000000,24.672918,999,24.697000,19.462000,1.649961,"cudaLaunchKernel"
+

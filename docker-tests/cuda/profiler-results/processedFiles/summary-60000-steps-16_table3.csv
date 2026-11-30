@@ -1,0 +1,5 @@
+"Type","Time(%)","Time","Calls","Avg","Min","Max","Name"
+,%,ms,,us,us,ms,
+"Range:",100.000000,31.335150,999,31.366000,25.857000,1.503880,"cub::DeviceFor::ForEachN"
+"GPU activities",100.000000,715.281325,999,715.997000,8.545000,37.831444,"_ZN3cub17CUB_200500_520_NS6detail8for_each13static_kernelINS2_12policy_hub_t12policy_350_tElNS2_12op_wrapper_tIlZ4mainEUlRT_E_N6thrust20THRUST_200500_520_NS6detail15normal_iteratorINSB_10device_ptrI14integrator_rk4EEEEEEEEvT0_T1_"
+"API calls",100.000000,23.499992,999,23.523000,19.586000,1.495610,"cudaLaunchKernel"

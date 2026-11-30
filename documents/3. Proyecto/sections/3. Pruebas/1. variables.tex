@@ -1,0 +1,42 @@
+\subsection{Métricas de evaluación} \label{sec:Centering}
+
+El análisis de métricas en este trabajo se apoya en los fundamentos teóricos sobre rendimiento y gestión de memoria en sistemas paralelos. Herramientas como Valgrind se vuelven esenciales, ya que usan instrumentación dinámica para poder ubicar fallos en la memoria \cite{nethercote_valgrind_2007}. Entre estos fallos están las fugas de memoria que se destacan como uno de los problemas más críticos y recurrentes durante la ejecución. Manteniendo esta misma línea se enfatiza que los errores de software (especialmente los de memoria) impactan directamente en la estabilidad, confiabilidad y escalabilidad del sistema, confirmando que todos estos factores están estrechamente vinculados \cite{chou_empirical_2001}. %Además, en estudios como los de \cite{eichler} afirman que las fugas de memoria son la causa más importante del deterioro del software debido al crecimiento continuo del consumo de memoria en ejecución, motivo por el cual las métricas “ definitely lost ” e “indirectly lost ” se presentan como las métricas más relevantes a tener en cuenta para poder detectar errores reales de gestión de memoria.
+
+Por otra parte, el análisis del uso de la memoria, es decir, el uso de la memoria compatible con la gestión de las estructuras de datos, es ampliamente tenido como un elemento crítico en el rendimiento de aplicaciones \cite{ulrich_drepper_what_2007}. De la misma manera, resulta fundamental aislar la métrica de uso de recursos respecto al tiempo de ejecución \cite{mccool_structured_2012}. Esta distinción permite definir con mayor claridad cómo se comportan realmente las diferentes implementaciones de software.
+
+Así mismo, la elección de las métricas de uso del heap ( uso y patrones de asignación) y de calidad de la memoria (fugas) permite establecer una comparación objetiva y que engloba el uso de CPU como GPU, entre las implementaciones en SYCL y CUDA, no solamente en rendimiento sino también en el uso de recursos, robustez y la interacción entre el host y device, elementos que deben ser considerados en cualquier estudio del diseño de portabilidad en computación heterogénea.
+
+En adición, se realizará una medición roofline, cuyo propósito es observar dentro de cada sistema el volúmen de cálculos con respecto a los límites teóricos u empíricos de cada GPU, ya sea en memoria como en procesador. A través de este análisis en conjunto con las demás métricas a obtener, complementa la comparación objetiva con un énfasis a la GPU, permitiendo determinar posibles causas a las diferencias o similitudes de los análisis obtenidos, de la misma manera permite determinar si el algoritmo está limitado por memoria o por procesador.
+
+\begin{table}[H]
+	% \small
+	\centering
+	\vspace{-4mm}
+	\caption{\\Métricas relevantes a obtener} \label{tab:metricas}
+	% \vspace{4mm}
+	\begin{tabular}{lm{4.7cm}m{0.60\linewidth}c}
+		\hline
+		\multicolumn{1}{l}{}                  &
+		\multicolumn{1}{c}{\textbf{Métricas}} &
+		\multicolumn{1}{c}{\textbf{Explicación}}                                                                                                                                                                                                         \\ \hline
+		%                                       & \centering Tiempo de ejecución de la primera etapa &
+		% Durante la etapa de procesamiento de datos de entrada, queremos observar el comportamiento de la lectura de archivos y la modificación y escritura de los datos procesados en la memoria de la máquina                                            \\
+
+		                                      & \centering Tiempo de ejecución del kernel         &
+		Con esto se mide el rendimiento de los cálculos matemáticos exclusivamente y nos indica qué tanto tiempo toma ejecutar las \textit{nsteps*nseeds} llamadas de la función step                                                                    \\
+
+		                                      & \centering  nsteps                                &
+		El número de veces o iteraciones de cálculos de pasos de RK4 por los que pasará cada semilla.                                                                                                                                                    \\
+		                                      & \centering  nseeds                                &
+		El número de elementos que posee cada objeto iterador, que puede verse como el volúmen de cálculos que debe hacerse cada que se llama la función step. Haciendo que el número total que se calcula RK4 es \textbf{nsteps*nseeds}                 \\
+
+		                                      & \centering Uso total del heap: bytes asignados    & Se refiere a la suma total de memoria pedida durante la ejecución                                                                                    \\
+		                                      & \centering Uso total del heap: asignaciones       & Se refiere al número total de llamadas de malloc, new, calloc, etc. funciones que asignan memoria.                                                   \\
+		                                      & \centering Uso total del heap: liberaciones       & Se refiere al número de llamados a funciones free o delete, cuya función es liberar memoria.                                                         \\
+		                                      & \centering bytes/bloques definitivamente perdidos & Hace referencia al número total de bytes/bloques que ya no son accesibles dentro del programa, es decir, no hay un puntero que lleve a esos espacios \\
+		                                      & \centering bytes/bloques indirectamente perdidos  & Similar a los definitivamente perdidos, hace referencia a los bloques/bytes de memoria perdidos a causa de que otra memoria padre, se perdió.        \\
+		\\ \hline
+	\end{tabular}
+	\vspace{-4mm}
+\end{table}
+

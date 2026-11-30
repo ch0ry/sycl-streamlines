@@ -1,112 +1,55 @@
 \section{Estado del Arte}
 
-Con el objetivo de explorar a fondo el panorama actual de la computación autonómica, y en particular, los mecanismos de adaptación de arquitecturas de software y los requisitos fundamentales para su implementación, se llevó a cabo una revisión de la literatura en diversas bases de datos. Esta revisión abarcó un recorrido que partió de una visión general y se adentró en aspectos cada vez más específicos. Durante este proceso, se examinaron detalladamente las propuestas y componentes clave de sistemas de software autonómicos, así como las diversas nociones relacionadas con notaciones, algoritmos para la comparación de estructuras de datos y los mecanismos esenciales para la adaptación de arquitecturas de software. 
-
-\subsection{Computación Autonómica}
-
-% Definir qué es la computación autonómica y qué es lo que propone
-
-El concepto de computación autonómica, definido inicialmente por IBM \citeyear{horn_2001}, se refiere a un conjunto de características que presenta un sistema computacional el cual le permite actuar de manera autónoma, o auto-gobernarse, con el fin de alcanzar algún objetivo establecido por los administradores del sistema \cite{lalanda_diaconescu_mccann_2014}.
+\subsection{Rendimiento en visualización de campos de flujo}
 
 
-Los 8 elementos clave, definidos por IBM, que deberían presentar este tipo de sistemas son:
-% \begin{multicols}{2}
-\begin{enumerate}
-    \item Auto-conocimiento: habilidad de conocer su estado actual, las interacciones del sistema.
-    \item Auto-configuración: capacidad de reconfigurarse frente a los constantes cambios en el entorno.
-    \item Auto-optimización: búsqueda constante de optimizar el funcionamiento de sí mismo.
-    \item Auto-sanación: aptitud de restaurar el sistema en el caso de que se presenten fallas.
-    \item Auto-protección: facultad de protegerse a sí mismo de ataques externos.
-    \item Auto-conciencia: posibilidad de conocer el ambiente en el que el sistema se encuentra.
-    \item Heterogeneidad: capacidad de interactuar con otros sistemas de manera cooperativa.
-    \item Abstracción: ocultar la complejidad a los administradores del sistema con objetivos de alto nivel de abstracción.
-\end{enumerate}
-% \end{multicols}
+La visualización de campos de flujos en tres dimensiones ha sido tratada de manera extensiva en las áreas específica como son las disciplinas de la dinámica de fluidos computacional y la exploración de datos científicos. Tal como se explica Camp et al. (2011, 2013), que han señalado que el esfuerzo que le toma a la computadora calcular las líneas de flujo cambia mucho con factores como el volumen de datos, cómo se repartan las semillas y de cómo se pueda comportar el campo vectorial.
 
-En el caso de que un sistema tenga una implementación parcial de las características mencionadas, este podría considerarse autonómico. Por ende debería tener la capacidad de lidiar con los problemas como la complejidad, heterogeneidad e incertidumbre \cite{emerging_2005} al igual que reducir la cantidad de recursos tanto técnicos como humanos requeridos para mantener los sistemas en funcionamiento.
+Estos trabajos dejan claro que el rendimiento no es una característica propia del algoritmo en sí, sino que en realidad el resultado o el rendimiento mantiene a consideración el esfuerzo matemático que exija cada problema, claro ejemplo en el caso en el cual se trabaja con espacios tridimensional de altos volúmenes de datos, el número de veces que el sistema debe calcular el campo vectorial se incrementa considerablemente, más aún si se recurre al empleo de métodos de integración avanzados.
+A pesar de que estos autores explican y refuerzan el análisis y la visualización del flujo vemos un vacío, y es que en su investigación no se entra a detalle en la forma del modelo de programación paralela que puede utilizarse.
 
-\subsubsection{MAPE-K}
+\subsubsection{Dominio de arquitecturas propietarias: CUDA en HPC}
 
-% Explicar como funciona el modelo de management y los pasos que se aplican dentro de lo que se tiene
-% Más que todo es desarrollar que es el ciclo MAPE-K
+En los últimos años, el desarrollo de herramientas científicas de alto rendimiento ha estado apresado a entornos que manejan arquitecturas de tipo cerradas, principalmente bajo el entorno de CUDA el cual es propuesto por NVIDIA.
 
-En cuanto a la implementación de las características, IBM propone un modelo de ciclo auto-adaptativo, denominado MAPE-K \cite{Krikava2013}. Este acercamiento, compuesto de cinco fases, es uno de los ciclos de control más usados en implementaciones de sistemas auto-adaptativos y computación autonómica \cite{Arcaini_2015}. En la figura \ref{fig:mapek}, se presentan las fases que el \textit{manejador} debe desarrollar para así administrar cada uno de los elementos del sistema computacional fundamentado en una base de conocimiento común \cite{alessandra_2010}. 
+Este modelo se convirtió en el estándar o ruta preferida en el ámbito de la computación paralela en GPU, ya que, al estar diseñados a medida para sus propias tarjetas, permite usar y aprovechar al máximo todo su potencial sin pérdidas en lo que son cálculos físicos de gran complejidad.
 
-\begin{figure}[ht]
-    \centering
-    \caption{\\El ciclo auto-adaptativo MAPE-K \protect\cite{alessandra_2010}} 
-    \includegraphics[width=0.6\linewidth]{images/mape-k.pdf}
-    \label{fig:mapek}
-\end{figure}
+Sin embargo, esta ventaja o beneficio técnico oculta una limitación que podría considerarse bastante crítica, y es que al optimizar el código exclusivamente para un fabricante este queda anclado a una arquitectura específica o dicho en términos más claros el código se vuelve dependiente de una sola marca, lo que sacrifica libertad de movimiento dando lugar a problemas de portabilidad o creando una barrera tecnológica bastante difícil de sobrepasar cuando se intenta trasladar esos mismos programas a sistemas que combinan hardware de distintos fabricantes, es donde se presenta la falta de compatibilidad.
 
-Cada una de estas fases son:
+\subsubsection{Emergencia de modelos portables: SYCL}
+
+Para hacer frente a esta dependencia aparecieron estándares abiertos centrados en la computación heterogénea, por ejemplo SYCL, promovido por el Khronos Group. SYCL abre la puerta a un modelo basado en C++ para desarrollar aplicaciones que van a ser ejecutadas en CPU y GPU bajo un mismo esquema de programación.
+El actual reto en la literatura ya no es el de la funcionalidad del código portable, sino el de determinar si éste consigue o no competir en latencia, throughput y uso de memoria de forma eficiente contra implementaciones nativas optimizadas.
+
+\subsubsection{Métodos de integración intensiva como caso crítico}
+
+De las diferentes opciones de métodos numéricos empleados para la simulación de sistemas dinámicos, el método Runge-Kutta de orden cuatro (RK4) se mantiene como el preferido por excelencia, ya que ofrece un punto intermedio o bien llamado equilibrio ideal entre la exactitud de los resultados y la estabilidad del cálculo. Sin embargo, es sabido que esta precisión cuesta, su funcionamiento exige repetir varias veces el cálculo del campo vectorial encada pequeño paso que da la simulación, por lo que se aumenta el esfuerzo que es realizado por el procesador.
+
+A pesar de que los estudios anteriores han considerado algoritmos de machine learning, solvers así como benchmarks sintéticos, existe un vacío evidente donde no se encuentran investigaciones al momento que pongan frente a frente a CUDA y SYCL para comparar específicamente su comportamiento al calcular líneas de corriente (streamlines) mediante RK4 en escenarios de visualización tridimensional. Esta falta de comparativa es lo que deja sin respuesta cual de estas opciones es realmente más eficiente para este tipo de tareas.
+
+\subsection{Estudios comparativos CUDA vs SYCL}
 
 \begin{itemize}
-    \item Monitorear (M): Esta fase se compone de la recolección, filtración y reporte de la información adquirida sobre el estado del elemento a manejar.
-    \item Analizar (A): La fase de análisis se encarga de interpretar el entorno en el cual se encuentra, así como predecir posibles situaciones comunes y diagnosticar el estado del sistema.
-    \item Planear (P): Durante la planificación se determinan las acciones a tomar, con el fin de llegar a un objetivo establecido a partir de una serie de reglas o estrategias.
-    \item Ejecutar (E): Finalmente, se ejecuta lo planeado usando los mecanismos disponibles para el manejo del sistema. 
+	\item \textbf{Migración de un solucionador de Poisson en CFD}:
+	      Un caso de estudio informado por Intel (2023) trata sobre la migración de un solucionador de la ecuación de Poisson, bidimensional, que se usa en dinámica de fluidos computacionales (CFD); para realizar esta migración se ha pasado de implementar el presente solucionador utilizando CUDA a hacerlo usando SYCL. Considerando el caso de CDF, el solucionador de Poison entra a jugar un papel demasiado importante, ya que permite hacer el cálculo del campo de presión del fluido de acuerdo a los esquemas numéricos que se basan en ecuaciones diferenciales parciales. Supone una etapa decisiva en muchos métodos de simulación cuando hay que tener en cuenta el costo computacional que puede resultar al tener en cuenta la naturaleza iterativa del proceso. En el caso expuesto, el estudio informa que la versión migrada a SYCL se mostró hasta 1,9 veces más rápida cuando se ejecutó en una GPU Intel Data Center Max 1550 respecto al rendimiento numérico de la implementación original en una GPU NVIDIA A100. Por último, en el caso de ejecutar la versión en SYCL sobre la misma GPU NVIDIA A100 y tras aplicar optimizaciones manuales, se seguirá igualar el rendimiento del binario nativo en CUDA.
+	      En lo que respecta a la migración del código, la herramienta que se uso fue SYCLomatic (la herramienta de compatibilidad para DPC ++ de Intel), gracias a esta herramienta lograron una conversión automática que alcanzo niveles entre un 90 \% y un 95 \% del código original escrito en CUDA. Sin embargo, esta conversión automática no fue suficiente para poder llegar a un rendimiento satisfactorio, ya que fue necesario solventar manualmente después de la conversión, la primera versión del código, sobre todo en operaciones relacionadas con la memoria y patrones de paralelización concretos. Este caso pone en evidencia clara que aun siendo posible la portabilidad gracias al uso de herramientas automáticas, el rendimiento competitivo frente a CUDA requiere de cualquier manera intervención manual y optimización. Por esto, migrar hacia arquitecturas portátiles realmente no es tan fácil ya que no elimina el proceso de optimización del algoritmo, sino que lo transforma en un proceso de adaptación a cada arquitectura.
+
+	\item \textbf{Evaluación del algoritmo k-means con SYCL en arquitecturas heterogéneas}:
+	      El artículo de investigación publicado en la revista The Journal of Supercomputing comprobó el rendimiento y portabilidad de un algoritmo de clustering k-means \cite{faqir-rhazoui_exploring_2023}  a partir del modelo de programación SYCL desarrollado en arquitecturas heterogéneas , CPU y GPU.
+	      El algoritmo k-means se convierte en unapieza clave dada su releveancia en la minería de datos o el aprendizaje automático, al funcionar por ciclos repetitivos dejo que se pudieran evaluar de forma precisa las metricas. El artículo evalúa una implementaciones basadas en SYCL, CUDA y OpenMP , y el objetivo es analizar la computación y la portabilidad. El artículo evalúa una implementaciones basadas en SYCL, CUDA y OpenMP , y el objetivo es analizar la computación y la portabilidad.
+	      Los resultados mostrados que SYCL en vez de CUDA en GPU NVIDIA producen resultados comparables a los de CUDA, sobre todo tras aplicar optimizaciones específicas para la arquitectura, así como que en plataformas basadas en hardware Intel la versión implementada con SYCL obtiene mejoras frente al resto de alternativas paralelas evaluadas.
+	      Además del rendimiento, el trabajo también tuvo en cuenta para estudiar el impacto en la productividad del desarrollo, lo que finalmente reporto una disminución cercana al 51 \% en líneas de código respecto a OpenCL, lo que al parecer dice o indica que hay una mayor facilidad en la implementación y mantenimiento del software. En términos de portabilidad, el trabajo acredita que SYCL permite ejecutar el mismo código en diferentes arquitecturas sin requerir diferentes versiones del programa, pero los autores indican que para que el rendimiento en algunos dispositivos sea competitivo es necesario que se lleven a cabo optimizaciones específicas para cada plataforma y para a la arquitectura de hardware.
+	      Este trabajo reitera que SYCL puede lograr un equilibrio entre la portabilidad, el rendimiento y la productividad del desarrollo, pero no hay que olvidar que el éxito del rendimiento aun depende de la arquitectura de hardware y de que tanto se logra optimizar el código final.
+
+	\item \textbf{Detección de epistasis en GPU NVIDIA}:
+	      Un estudio hecho por Jín y Jeffrey S. Vetter (2022) en el Oak Ridge National Laboratory, analizó la portabilidad del rendimiento en un algoritmo de detección de epistasis al usar SYCL en una GPU NVIDIA V100. La epistasis es un fenómeno genético en donde cualquier acción de un gen afecta la expresión de otro gen distinto, lo que influye en conjunto en un rasgo físico, el algoritmo busca las posibles combinaciones genéticas para identificar interacciones de genes, donde se es necesario una operación computacional pesada y una alta demanda de paralelización. En la investigación, los autores analizaron el rendimiento del kernel pasado desde CUDA hacia SYCL en condiciones de ejecución equivalentes.
+	      Los resultados mostraron que SYCL pudo lograr un alcance similar al de CUDA, pero también se evidencio que no llega de forma automática. Para alcanzar a igualar lo más posible los niveles de rendimiento, los autores tuvieron que intervenir manualmente el código y aplicar ajustes muy específicos, sobre todo en el desenrollado de bucles y en la gestión de las reducciones a nivel de grupo.
+	      La investigación en su conclusión confirmo que SYCL es una alternativa bastante viable para trabajar en GPU NVIDIA sin perder portabilidad, pero, aun así, para que el rendimiento a la final sea competitivo es obligatorio cambios manuales después de la migración inicial.
+
+	\item \textbf{Benchmarks comparativos de rendimiento con SYCL}:
+	      El trabajo de Shin et al. (2020) se centra en un análisis comparativo bajo condiciones de estandarización. En su estudio se pusieron a prueba el rendimiento de SYCL, CUDA e HIP utilizando pruebas sintéticas (benchmarks) diseñadas para medir que tan bien responde la infraestructura al momento de manejar grande volúmenes de información.
+	      Los resultados dejaron claro que SYCL cumple con la flexibilidad y portabilidad para distintos entornos sin tener en cuenta quien es el fabricante. Sin embargo, al ponerlo cara a cara con CUDA en GPUs NVIDIA, este último siempre tenía ventaja en términos de velocidad, lo que es algo lógico, si se tiene en cuenta que CUDA es nativo y nació exclusivamente para aprovechar de la forma más eficiente cada recurso del hardware.
+	      Por otro lado, un detalle interesante del estudio es que no todas las versiones de SYCL se comportaron igual. Por ejemplo, ComputeCpp logro sobresalir con un rendimiento bastante solido en determinados casos, mientras que otros motores como hipSYCL se quedaron atrás. Esto último de debió principalmente a problemas de eficiencia al gestionar la memoria local, lo que termino bajando su velocidad frente a las otras alternativas.
+	      Este trabajo se orienta a equilibrar la balanza entre la libertad y la potencia. Para finalmente mostrarnos que, si bien SYCL abre la puerta a un desarrollo que funciona en cualquier sitio, su velocidad o mejor dicho rendimiento real está atado de manos por factores como el compilador o la arquitectura que se use, lo que obliga o demuestra que es necesario analizar cada caso por separado antes de elegir una tecnología.
 \end{itemize}
 
-Es de resaltar que este modelo, aunque útil para el desarrollo de este tipo de sistemas, es bastante general en cuanto a la estructura y no usan modelos de diseño establecidos \cite{Ouareth_2018}. 
-
-\subsubsection{Mecanismos de Descripción}
-
-% Esta parte está más que todo para introducir el concepto de la base de conocimiento de la aplicación.
-% Es decir, está orientado a dar como un ejemplo de esa base de conocimiento que tiene el "manejador" sobre la 
-% plataforma
-
-La fase de monitoreo dentro del ciclo MAPE-K es vital para el funcionamiento del manejador autonómico, pues es a partir de la información que se construirá la base de conocimiento requerida por las demás partes del ciclo. Parte de esta, está compuesta por el \textit{estado del sistema}, el cual incluye la descripción de este en un momento dado \cite{Weiss_2011}.
-
-Existen varias implementaciones de mecanismos de auto-descripción, y la utilidad de cada uno de ellos varía dependiendo en el tipo de sistema de software que se esté usando. Para el marco del proyecto, son relevantes aquellos ,mecanismos que estén orientados a los sistemas embebidos e  IoT, algunos de estos son:
-
-\begin{itemize}
-    \item \textbf{JSON Messaging}: \citeauthor{Iancu_2022} \citeyear{Iancu_2022} plantean un protocolo que emplea mensajería entre \textit{gateways} con el fin de recibir información sobre estas. En términos simples, estas funcionan como un \textit{ping} hacia el nodo que luego retorna sus datos, al igual que los dispositivos conectados a ella, al encargado de recolectar toda esta información con el fin de construir una descripción del sistema.-
-    
-    \item \textbf{IoT Service Description Model}: O IoT-LMsDM, es un servicio de descripción desarrollado por \citeauthor{Wang_2021} \citeyear{Wang_2021} el cual está orientado al contexto, servicios e interfaz de un sistema IoT. De este se espera poder contar no solo con descripciones del estado del sistema en términos del ambiente, pero la funcionalidad (es decir, los \textit{endpoints} a usar) al igual que las estructuras de datos que estos consumen.
-    
-    \item \textbf{Adaptadores de Auto-descripción}: En este acercamiento a los mecanismos de auto-descripción, se tienen adaptadores los cuales emplean los datos generados por los sensores del componente gestionado con el fin de realizar la determinación de la arquitectura desplegada. De igual manera, este acercamiento permite realizar modificaciones a la descripción de manera manual en caso de que se detecten problemas \cite{msc_henry_2022}.
-
-\end{itemize}
-
-De esto podemos ver no solo las diferentes maneras en las que las implementaciones realizan las descripciones de los sistemas asociados, sino que también el alcance de estos en cuanto a lo que pueden describir.
-
-\subsubsection{Mecanismos de Adaptación} \label{sec:MecAdap}
-
-% Ya aquí es como definir de manera general qué es eso de los mecanismos de adaptación, qué hacen y qué características
-% tienen. 
-% No sé si meter ejemplos, creo que eso sería más para un estado del arte en este caso.
-
-La adaptación, en el contexto de la computación autonómica, es la parte más importante en cuanto a la auto-gestión de un sistema de software se refiere. Así mismo, presenta el mayor reto debido a la necesidad de modificar código de bajo nivel, tener que afrontarse a incertidumbre de los efectos que pueden tener dichas alteraciones al sistema al igual que lidiar con esto en \textit{runtime} debido a los problemas que el \textit{downtime} tendría en los negocios \cite{lalanda_diaconescu_mccann_2014}. 
-
-Esta adaptabilidad puede exponerse en múltiples puntos dentro de un sistema de software. Pueden realizarse adaptaciones a nivel de kernel, lenguaje de programación, arquitectura e incluso datos \cite{lalanda_diaconescu_mccann_2014}. 
-
-Manteniéndose en el marco del proyecto, son relevantes aquellas soluciones relacionadas con la modificación de la arquitectura. Siendo así, se consideraron únicamente los mecanismos de adaptación de componentes, o de reconfiguración:
-
-\begin{itemize}
-    \item \textbf{Binding Modification}: Este mecanismo hace referencia a la alteración de los vínculos entre los diferentes componentes de la arquitectura. Estos tienen el objetivo de modificar la interacción entre componentes, lo que es especialmente común en implementaciones con \textit{proxies}. Este tipo de mecanismo de adaptación fue usado por \citeauthor{Kabashkin_2017} \citeyear{Kabashkin_2017} para añadir fiabilidad a la red de comunicación aérea.
-
-    \item \textbf{Interface Modification}: Las interfases funcionan como los puntos de comunicación entre los diferentes elementos de la arquitectura. Siendo así, es posible que la modificación de estos sea de interés con el fin de alterar el comportamiento de un sistema al igual que soportar su heterogeneidad. Esto puede observarse en el trabajo desarrollado por \citeauthor{Liu_2004} \citeyear{Liu_2004} en donde se define la utilidad de dichas adaptaciones al igual que la implementación de las mismas.
-
-    \item \textbf{Component Replacement, Addition and Subtraction}: En términos simples, este mecanismo se encarga de alterar los componentes que hacen parte de la arquitectura; de esta manera, modificando su comportamiento. Ejemplos de lo anterior pueden verse en el trabajo de \citeauthor{Huynh_2019} \citeyear{Huynh_2019}, en el cual se evalúan varios acercamientos a la reconfiguración de arquitecturas a partir del remplazo de componentes tanto a nivel individual al igual que grupal. 
-    
-    Este acercamiento a la mutación de la arquitectura también puede verse en el despliegue de componentes en respuesta a cambios en los objetivos de negocio de las aplicaciones, así como reacción a eventos inesperados dentro de la aplicación. Esto puede verse en trabajos como el de \citeauthor{Patouni_2006} \citeyear{Patouni_2006} donde se realizan este tipo de implementaciones. 
-
-\end{itemize}
-
-\subsection{Sistemas IoT Autonómicos}
-
-Partiendo de lo anteriormente establecido, una de las áreas en las que estos conceptos de computación autonómica se ha hecho presente es el campo del IoT. Los acercamientos entre estas dos ramas de las ciencias de la computación se ha venido presentado con el objetivo de dar a los sistemas IoT la capacidad de adaptarse a su ambiente, teniendo el fin de optimizar los recursos disponibles y reducir la necesidad de interacción humana, a partir de la automatización de la configuración y procesos para mantener la disponibilidad de los servicios \cite{Ashraf2023}.
-
-Ejemplos de estas implementaciones de propiedades autonómicas en sistemas IoT pueden apreciarse en trabajos como el de \citeauthor{Rajan2011} \citeyear{Rajan2011}, donde después de trabajar con diferentes protocolos de manejo de redes con el fin de poder realizar una administración de una red de sensores, se determinó que el manejo de un sistema de tal magnitud sería la limitante principal en el crecimiento del mismo. Esto terminó en la creación de un \textit{control loop}, el cual se encargaba de la configuración automática de la red de sensores a partir de parámetros ambientales y objetivos de calidad de servicio.
-
-\subsubsection{Toma de Decisiones en Sistemas IoT Autonómicos}
-
-Algo a resaltar es el tipo de métricas con las cuales se determina la validez. Estas varían dependiendo de las necesidades de las implementación al igual que los objetivos definidos por los administradores del sistema. \citeautoryear{Polanco2023}, identificaron cuatro tipos de maneras de tomar decisiones sobre un sistema IoT.
-
-\begin{itemize}
-    \item \textbf{Criterion-Driven}: Orientado principalmente al uso de algoritmos con el fin de establecer el camino a seguir en la toma de decisiones. Este acercamiento puede tener asociado un modelo matemático, algoritmos genéticos, Q-Learning, etc. dependiendo de la complejidad del sistema.
-    \item \textbf{Data-Driven}: En este, a partir de datos de entrada y salida definidos, se busca determinar cómo generar datos de nuevo salida definidos dadas unas entradas. Estas están se usan principalmente en implementaciones que usan aprendizaje supervisado o sin supervisión. 
-    \item \textbf{Utility-Driven}: En el caso de la utilidad, se refiere a la comparación y evaluación de diferentes alternativas de modelos matemáticos con el fin de establecer una mejor toma de decisiones. Este está relacionado con algunos conceptos usados en teoría de juegos y modelos multicriterio.
-    \item \textbf{Probability-Driven}: Este hace uso de modelos probabilísticos, tales como estocásticos o bayesianos, para la toma de decisiones. Normalmente se emplean para aprendizaje no supervisado para la determinación de parámetros a partir de un punto común dados unos datos.
-\end{itemize}

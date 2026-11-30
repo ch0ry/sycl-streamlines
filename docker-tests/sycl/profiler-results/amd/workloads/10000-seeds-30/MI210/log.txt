@@ -1,0 +1,56 @@
+[roofline] Generating pmc_perf.csv (roofline counters only).
+Rocprofiler-Compute version: 3.4.0
+Profiler choice: rocprofiler-sdk
+Path: /test-program/workloads/10000-seeds-30/MI210
+Target: MI210
+Command: ./streamlines --nseeds 10000 --dt 0.002 --id 30
+Kernel Selection: None
+Dispatch Selection: None
+Filtered sections: ['4']
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Collecting Performance Counters (Roofline Only)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Run 1/3][Approximate profiling time left: pending first measurement...]
+[profiling] Current input file: /test-program/workloads/10000-seeds-30/MI210/perfmon/pmc_perf_0.txt
+   |-> [rocprofiler-sdk] W20260729 14:31:44.533384 140645401366464 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.120717 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:44.534182 140645401366464 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     0.000001 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:44.690136 140645401366464 tool.cpp:2422] HSA version 8.20.0 initialized (instance=0)
+   |-> [rocprofiler-sdk] 30,1000,10000,371.911,1046.51
+   |-> [rocprofiler-sdk] W20260729 14:31:46.183864 140645401366464 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     1.649683 sec
+   |-> [rocprofiler-sdk] E20260729 14:31:46.361232 140645401366464 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4895_kernel_trace.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:46.742694 140645401366464 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4895_counter_collection.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:47.033280 140645401366464 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4895_agent_info.csv
+   |-> [rocprofiler-sdk] W20260729 14:31:47.053340 140645401366464 simple_timer.cpp:55] [rocprofv3] output generation ::     0.868711 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:47.055311 140645401366464 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.870718 sec
+[Run 2/3][Approximate profiling time left: 4 seconds]...
+[profiling] Current input file: /test-program/workloads/10000-seeds-30/MI210/perfmon/pmc_perf_1.txt
+   |-> [rocprofiler-sdk] W20260729 14:31:49.226964 140152951857088 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.119541 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:49.227631 140152951857088 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     0.000000 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:49.356237 140152951857088 tool.cpp:2422] HSA version 8.20.0 initialized (instance=0)
+   |-> [rocprofiler-sdk] 30,1000,10000,188.786,1015.44
+   |-> [rocprofiler-sdk] W20260729 14:31:50.635469 140152951857088 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     1.407838 sec
+   |-> [rocprofiler-sdk] E20260729 14:31:50.815280 140152951857088 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4904_kernel_trace.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:51.210184 140152951857088 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4904_counter_collection.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:51.479825 140152951857088 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4904_agent_info.csv
+   |-> [rocprofiler-sdk] W20260729 14:31:51.498869 140152951857088 simple_timer.cpp:55] [rocprofv3] output generation ::     0.862608 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:51.500851 140152951857088 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.864623 sec
+[Run 3/3][Approximate profiling time left: 0 seconds]...
+[profiling] Current input file: /test-program/workloads/10000-seeds-30/MI210/perfmon/pmc_perf_2.txt
+   |-> [rocprofiler-sdk] W20260729 14:31:53.696891 140478025052096 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.124519 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:53.704545 140478025052096 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     0.000017 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:53.843250 140478025052096 tool.cpp:2422] HSA version 8.20.0 initialized (instance=0)
+   |-> [rocprofiler-sdk] 30,1000,10000,143.775,1035.5
+   |-> [rocprofiler-sdk] W20260729 14:31:55.097163 140478025052096 simple_timer.cpp:55] [rocprofv3] './streamlines --nseeds 10000 --dt 0.002 --id 30' ::     1.392638 sec
+   |-> [rocprofiler-sdk] E20260729 14:31:55.271543 140478025052096 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4913_kernel_trace.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:55.650639 140478025052096 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4913_counter_collection.csv
+   |-> [rocprofiler-sdk] E20260729 14:31:55.889214 140478025052096 output_stream.cpp:111] Opened result file: /test-program/workloads/10000-seeds-30/MI210/out/pmc_1/b02a27ce7b2a/4913_agent_info.csv
+   |-> [rocprofiler-sdk] W20260729 14:31:55.909313 140478025052096 simple_timer.cpp:55] [rocprofv3] output generation ::     0.811343 sec
+   |-> [rocprofiler-sdk] W20260729 14:31:55.911247 140478025052096 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.813313 sec
+PC sampling data collection skipped as block 21 is not specified.
+[roofline] Checking for roofline.csv in /test-program/workloads/10000-seeds-30/MI210
+[roofline] No roofline data found. Generating...
+[roofline] Empirical Roofline PDFs saved!
+[roofline] Checking for roofline.csv in /test-program/workloads/10000-seeds-30/MI210
+[roofline] Empirical Roofline PDFs saved!
