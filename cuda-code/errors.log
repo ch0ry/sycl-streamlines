@@ -1,0 +1,250 @@
+array3d.h(99): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c000 = tex3D<float4>(m_array, x0, y0, z0);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(100): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c001 = tex3D<float4>(m_array, x0, y0, z1);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(101): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c010 = tex3D<float4>(m_array, x0, y1, z0);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(102): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c011 = tex3D<float4>(m_array, x0, y1, z1);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(103): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c100 = tex3D<float4>(m_array, x1, y0, z0);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(104): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c101 = tex3D<float4>(m_array, x1, y0, z1);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(105): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c110 = tex3D<float4>(m_array, x1, y1, z0);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(106): error: no instance of overloaded function "tex3D" matches the argument list
+            argument types are: (cudaArray *const, int, int, int)
+    float4 c111 = tex3D<float4>(m_array, x1, y1, z1);
+                  ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(198): note #3322-D: number of parameters of function template "tex3D<T>(cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z, bool* isResident)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(189): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float, bool *)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z,
+                                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(180): note #3326-D: function template "tex3D<T>(cudaTextureObject_t, float, float, float)" does not match because argument #1 does not match parameter
+  static __attribute__((device)) T tex3D(cudaTextureObject_t texObject, float x, float y, float z)
+                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/texture_indirect_functions.h(174): note #3322-D: number of parameters of function template "tex3D(T *, cudaTextureObject_t, float, float, float)" does not match the call
+  static __attribute__((device)) typename __nv_itex_trait<T>::type tex3D(T *ptr, cudaTextureObject_t obj, float x, float y, float z)
+                                                                   ^
+
+array3d.h(113): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c00 = c000 * (1 - xd) + c100 * xd;
+                      ^
+array3d.h(113): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c00 = c000 * (1 - xd) + c100 * xd;
+                      ^
+
+array3d.h(113): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c00 = c000 * (1 - xd) + c100 * xd;
+                                        ^
+array3d.h(113): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c00 = c000 * (1 - xd) + c100 * xd;
+                                        ^
+
+array3d.h(114): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c01 = c001 * (1 - xd) + c101 * xd;
+                      ^
+array3d.h(114): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c01 = c001 * (1 - xd) + c101 * xd;
+                      ^
+
+array3d.h(114): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c01 = c001 * (1 - xd) + c101 * xd;
+                                        ^
+array3d.h(114): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c01 = c001 * (1 - xd) + c101 * xd;
+                                        ^
+
+array3d.h(115): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c10 = c010 * (1 - xd) + c110 * xd;
+                      ^
+array3d.h(115): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c10 = c010 * (1 - xd) + c110 * xd;
+                      ^
+
+array3d.h(115): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c10 = c010 * (1 - xd) + c110 * xd;
+                                        ^
+array3d.h(115): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c10 = c010 * (1 - xd) + c110 * xd;
+                                        ^
+
+array3d.h(116): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c11 = c011 * (1 - xd) + c111 * xd;
+                      ^
+array3d.h(116): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c11 = c011 * (1 - xd) + c111 * xd;
+                      ^
+
+array3d.h(116): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c11 = c011 * (1 - xd) + c111 * xd;
+                                        ^
+array3d.h(116): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c11 = c011 * (1 - xd) + c111 * xd;
+                                        ^
+
+array3d.h(118): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c0 = c00 * (1 - yd) + c10 * yd;
+                    ^
+array3d.h(118): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c0 = c00 * (1 - yd) + c10 * yd;
+                    ^
+
+array3d.h(118): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c0 = c00 * (1 - yd) + c10 * yd;
+                                     ^
+array3d.h(118): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c0 = c00 * (1 - yd) + c10 * yd;
+                                     ^
+
+array3d.h(119): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c1 = c01 * (1 - yd) + c11 * yd;
+                    ^
+array3d.h(119): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c1 = c01 * (1 - yd) + c11 * yd;
+                    ^
+
+array3d.h(119): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c1 = c01 * (1 - yd) + c11 * yd;
+                                     ^
+array3d.h(119): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c1 = c01 * (1 - yd) + c11 * yd;
+                                     ^
+
+array3d.h(121): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c = c0 * (1 - zd) + c1 * zd;
+                  ^
+array3d.h(121): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c = c0 * (1 - zd) + c1 * zd;
+                  ^
+
+array3d.h(121): error: no operator "*" matches these operands
+            operand types are: float4 * float
+    float4 c = c0 * (1 - zd) + c1 * zd;
+                                  ^
+array3d.h(121): note #3328-D: built-in operator*(<promoted arithmetic>, <promoted arithmetic>) does not match because argument #1 does not match parameter
+    float4 c = c0 * (1 - zd) + c1 * zd;
+                                  ^
+
+streamlines.cu(287): error: __host__ or __device__ annotation on lambda requires --extended-lambda nvcc flag
+    auto Schritt = [=] __attribute__((d

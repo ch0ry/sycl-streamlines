@@ -1,0 +1,18 @@
+==2817== NVPROF is profiling process 2817, command: ./streamlines --nseeds 20000 --dt 0.002 --id 51
+==2817== Some kernel(s) will be replayed on device 0 in order to collect all events/metrics.
+==2817== Profiling application: ./streamlines --nseeds 20000 --dt 0.002 --id 51
+==2817== Profiling result:
+==2817== Metric result:
+"Device","Kernel","Invocations","Metric Name","Metric Description","Min","Max","Avg"
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZN10hdf5_fieldC1ERN7hipsycl4sycl5queueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlRNS2_7handlerEE_clESE_EUlNS2_2idILi1EEEE_Evv",1,"flop_count_sp","Floating Point Operations(Single Precision)",0,0,0
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZN10hdf5_fieldC1ERN7hipsycl4sycl5queueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlRNS2_7handlerEE_clESE_EUlNS2_2idILi1EEEE_Evv",1,"flop_count_dp","Floating Point Operations(Double Precision)",0,0,0
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZN10hdf5_fieldC1ERN7hipsycl4sycl5queueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlRNS2_7handlerEE_clESE_EUlNS2_2idILi1EEEE_Evv",1,"dram_read_bytes","Total bytes read from DRAM to L2 cache",50334880,50334880,50334880
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZN10hdf5_fieldC1ERN7hipsycl4sycl5queueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENKUlRNS2_7handlerEE_clESE_EUlNS2_2idILi1EEEE_Evv",1,"dram_write_bytes","Total bytes written from L2 cache to DRAM",67121664,67121664,67121664
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE0_clES3_EUlNS1_2idILi1EEEE_Evv",999,"flop_count_sp","Floating Point Operations(Single Precision)",3492564,12700000,6492462
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE0_clES3_EUlNS1_2idILi1EEEE_Evv",999,"flop_count_dp","Floating Point Operations(Double Precision)",0,0,0
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE0_clES3_EUlNS1_2idILi1EEEE_Evv",999,"dram_read_bytes","Total bytes read from DRAM to L2 cache",161824,590080,348883
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE0_clES3_EUlNS1_2idILi1EEEE_Evv",999,"dram_write_bytes","Total bytes written from L2 cache to DRAM",1979360,2673312,2373618
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE_clES3_EUlNS1_2idILi1EEEE_Evv",1,"flop_count_sp","Floating Point Operations(Single Precision)",120000,120000,120000
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE_clES3_EUlNS1_2idILi1EEEE_Evv",1,"flop_count_dp","Floating Point Operations(Double Precision)",320017,320017,320017
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE_clES3_EUlNS1_2idILi1EEEE_Evv",1,"dram_read_bytes","Total bytes read from DRAM to L2 cache",1824,1824,1824
+"NVIDIA GeForce GTX TITAN X (0)","_Z13__acpp_kernelIZZ4mainENKUlRN7hipsycl4sycl7handlerEE_clES3_EUlNS1_2idILi1EEEE_Evv",1,"dram_write_bytes","Total bytes written from L2 cache to DRAM",431136,431136,431136

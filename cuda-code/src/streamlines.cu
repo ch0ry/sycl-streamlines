@@ -1,4 +1,4 @@
-#include "nrrd_field.cu"
+#include "hdf5_field.h"
 
 #include <thrust/device_vector.h>
 #include <thrust/host_vector.h>
@@ -247,7 +247,7 @@ int main(int argc, char *argv[]) {
   auto start_timer = clock::now();
 
   // load input field
-  nrrd_field field("../data/jet_v4.h5");
+  hdf5_field field("data/jet_v4.h5");
 
   auto end_timer = clock::now();
 

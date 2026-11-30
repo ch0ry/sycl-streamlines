@@ -16,11 +16,11 @@
 }
 
 Con el fin de comparar los estándares de portabilidad,
-especialmente si se parte de CUDA, es menester incluir el proceso de migración de una base de código en CUDA. Algunos estándares como el de OneAPI de Intel o HIP de AMD, proveen una herramienta que se encarga de migrar el código en CUDA hacia sus respectivos estándares. En el caso de OneAPI, esta se llama \textit{dpct} (Intel DPC++ Compatibility Tool) y para HIP, se llama \textit{HIPify}.
+especialmente si se parte de CUDA, es menester incluir el proceso de migración de una base de código en CUDA. Algunos estándares como HIP de AMD, proveen una herramienta que se encarga de migrar el código en CUDA hacia sus respectivos estándares. En el caso de HIP, se llama \textit{HIPify}.
 
 % Cabe destacar que ambas implementaciones no producen un código en SYCL o un SYCL nativo, HIPify produce código en su estándar homónimo HIP, y oneAPI produce una versión de SYCL que usa la librería de dpct, lo cual presenta un problema si no se desea compilar con el compilador de oneAPI.
 
-Para ilustrar la diferencia entre la sintaxis de estos estándares, a continuación un fragmento del código de la función main en su versión de CUDA, DPCT y SYCL nativo:
+Para ilustrar la diferencia entre la sintaxis de estos estándares, a continuación un fragmento del código de la función main en su versión de CUDA y SYCL nativo:
 
 \textbf{Versión del fragmento en CUDA:}
 
@@ -43,20 +43,6 @@ Para ilustrar la diferencia entre la sintaxis de estos estándares, a continuaci
 
   houti = thrust::copy(dintg.begin(), dintg.end(), houti); 
 \end{lstlisting}
-
-\textbf{Versión del fragmento en SYCL*:}
-
-\begin{lstlisting}
-  dpct::device_vector<integrator_rk4> dintg(num_seeds); 
-
-  dpct::for_each_index(
-      oneapi::dpl::execution::make_device_policy(q_ct1), dintg.begin(),
-      dintg.end(), seed_generator{num_seeds}); 
-
-  houti = std::copy(oneapi::dpl::execution::make_device_policy(q_ct1),
-                    dintg.begin(), dintg.end(), houti); 
-\end{lstlisting}
-
 \textbf{Versión del fragmento en SYCL nativo:}
 
 \begin{lstlisting}
@@ -77,11 +63,11 @@ Para ilustrar la diferencia entre la sintaxis de estos estándares, a continuaci
 
 Usando solamente este fragmento, es posible afirmar que la sintaxis entre CUDA y HIP no es muy diferente. Esto explica también por squé HIPify fue mucho más efectivo durante su migración automatizada, requiriendo cambios mínimos a la base de código.
 
-En adición, en este caso en particular, donde se usa una tarjeta gráfica de marca AMD para el desarrollo, es requerido una configuración adicional para poder ejecutar el código usando la GPU con el compilador de oneAPI\footnote{Como se indica en las notas de la nueva versión del compilador de oneAPI \cite{intel_technologies_intel_2026} } (icpx), y durante una prueba preliminar, presentó
+% En adición, en este caso en particular, donde se usa una tarjeta gráfica de marca AMD para el desarrollo, es requerido una configuración adicional para poder ejecutar el código usando la GPU con el compilador de oneAPI\footnote{Como se indica en las notas de la nueva versión del compilador de oneAPI \cite{intel_technologies_intel_2026} } (icpx), y durante una prueba preliminar, presentó
+%
+% Esto presentó inconvenientes durante la migración y creó la necesidad de incluir a oneAPI como un estándar de portabilidad más a comparar en vez de tomarlo como un sabor diferente de SYCL.
 
-Esto presentó inconvenientes durante la migración y creó la necesidad de incluir a oneAPI como un estándar de portabilidad más a comparar en vez de tomarlo como un sabor diferente de SYCL.
-
-Cabe destacar que ninguna de estas herramientas de migración pudieron satisfactoriamente migrar algunas llamadas de funciones exclusivas de CUDA, en particular \textit{Tex3D.get()}. Esta función se encarga de realizar la interpolación trilmineal de una textura, que es la función más matemáticamente demandante del algoritmo. A raíz de esto, se modificó el código original para que no se use la configuración y función exclusiva de CUDA. No obstante, esta acomodación es un punto cualitativo de comparación a favor de CUDA.
+Cabe destacar que ninguna de estas herramientas de migración pudieron satisfactoriamente migrar algunas llamadas de funciones exclusivas de CUDA, en particular \textit{Tex3D.get()}. Esta función se encarga de realizar la interpolación trilineal de una textura, que es la función más matemáticamente demandante del algoritmo. A raíz de esto, se modificó el código original para que no se use la configuración y función exclusiva de CUDA. No obstante, esta acomodación es un punto cualitativo de comparación a favor de CUDA.
 
 
 % En la tabla \ref{tab:criterios}, se presentan los criterios usados para la selección, con su respectiva explicación y valor considerado para la selección.

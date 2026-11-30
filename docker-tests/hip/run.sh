@@ -1,4 +1,5 @@
-#!/bin/bash
+#
+#:q!/bin/bash
 
 # echo "Testing number of steps"
 echo "test, amount, time_elapsed" >results.csv

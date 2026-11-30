@@ -1,0 +1,45 @@
+\subsection{Análisis de resultados de prueba}
+
+A partir de la información obtenida, podemos ver un comportamiento consistente entre las diferentes plataformas frente a SYCL.
+
+\subsubsection{AMD}
+
+A juzgar por las métricas de tiempo de ejecución, \ref{fig:SYCLvHIPSteps} y \ref{fig:SYCLvHIPSteps}, se observa que HIP tiende a ser constantemente más rápido que SYCL, especialmente cuando el número de ejecuciones (steps) aumenta.
+
+No obstante, esta brecha se cierra cuando el número de ejecuciones se mantiene constante, hasta que supera el umbral de 70000 seeds donde se dispara esta diferencia y se asemeja a la figura anterior.
+
+Aunque proporcionalmente la diferencia es respetable, ambos backends se muestran competentes manteniéndose por debajo de 1 segundo incluso en el caso más pesado computacionalmente. En términos prácticos, para cargas inferiores a 70000 seeds y 5000 steps, estos pueden ser usados de forma intercambiable.
+
+De la misma manera, esta brecha puede tener un origen en el comportamiento de la memoria durante la ejecución. El uso del heap (\ref{fig:syclvhipheapbyseeds} y \ref{fig:syclvhipheapbysteps}) en SYCL es mayor en una proporción similar a la del tiempo de ejecución. En gran manera, debido a la necesaria intervención manual en la conversión del código original en CUDA para llegar a esta implementación en SYCL nativo.
+
+Algo similar se observa en la magnitud de frees y allocs durante la ejecución del código (\ref{fig:syclvhipheapfreesbyseeds} y \ref{fig:syclvhipheapfreesbysteps}), donde hay una diferencia casi constante de alrededor de 100000 llamados acumulados de free y alloc por parte de SYCL. Esto es un factor que contribuye al aumento de tiempo de ejecución observado anteriormente.
+
+En adición, la magnitud de memoria perdida definitiva e indirectamente, al juzgar por separado, muestra la primer magnitud donde SYCL destaca de forma absoluta frente a HIP, perdiendo la menor cantidad de bytes, indirectamente, como se observa en \ref{fig:syclvhipindirectlybyseeds} y \ref{fig:syclvhipindirectlybysteps}.
+
+Pero, como se observa en (\ref{fig:syclvhipdeflostbyseeds} y \ref{fig:syclvhipdeflostbysteps}) la magnitud de memoria defintivamente perdida de SYCL hace que esta diferencia sirva como soporte que el mal uso de memoria por parte de SYCL repercute en los tiempos de ejecución.
+
+Cabe destacar que durante el proceso de conversión del código original en CUDA a ambas plataformas, se dió a cabo con diferentes niveles de dificultad. Durante el proceso para llegar al código de HIP, la herramienta de AMD, HIPify, logró convertir el código a una versión funcional en HIP. Principalmente debido a que HIP puede usar Thrust, minimizando la dificultad de la conversión y los posibles errores durante el proceso.
+
+Ahora bien, al convertir el código a SYCL, no existe una herramienta nativa que realice esta tarea de forma automática, es necesario tener un conocimiento de SYCL a profundidad para llevar a cabo esta tarea, y aún más si se precisa llevarla a cabo de forma más eficiente. Un puínto de comparación cualitativo de este paso es esa dificultad del cambio, que repercute, como ya fue observado, en la eficiencia del código.
+
+Podemos asumir que mayor conocimiento en la plataforma de SYCL se traduce a mayor rendimiento bajo este caso, pero esto en sí, es mayor fricción para quien desee migrar su base de código a SYCL, partiendo ya sea desde HIP o CUDA. Sin mencionar, las horas de lectura de documentación, para poder lograr la configuración necesaria, para tan solamente, compilar el código en SYCL.
+
+
+\subsubsection{NVIDIA}
+
+De forma similar a lo obtenido durante las pruebas ejecutadas en Exadell, los resultados obtenidos en Felix (GTX Titan X), muestran que el tiempo de ejecución de SYCL tanto al variar nsteps (\ref{fig:SYCLvCUDASteps}) como nseeds (\ref{fig:SYCLvCUDASeeds}) es considerablemente mayor a aquel del punto de referencia.
+
+
+Ahora bien, SYCL muestra, tal como en AMD, un mayor uso de memoria, relativo a su contraparte en CUDA, como se observa en las figura \ref{fig:syclvcudaheapbyseeds}, \ref{fig:syclvcudaheapbysteps}, \ref{fig:syclvcudaheapfreesbyseeds} y \ref{fig:syclvcudaheapfreesbysteps}.
+
+Esta brecha en el uso de memoria, es indicativa del motivo de la diferencia de rendimiento entre las implementaciones en CUDA y SYCL. Ambas implementaciones en las plataformas nativas (HIP y CUDA), usan Thrust, que es una herramienta que abstrae el uso de memoria en funciones más semánticas, delegando la administración de la memoria. Mientras que, al implementar SYCL, fue necesario usar el modelo USM nativo de SYCL, priorizando asignaciones directas de memoria en el device y minimizando intercambios de memoria entre el host y device.
+
+Un contraste entre estas pruebas, con respecto a las realizadas en Exadell, es que no se evidenció pérdida definitiva o indirecta de memoria durante la ejecución en ninguna de las dos plataformas, que es un valor que se espera que exista, debido a que la implementación de SYCL en Exadell presentó pérdidas de memoria.
+
+Un posible culpable es valgrind, al encontrarse con interferencias debido la limitación de hardware impuesta dentro del clúster al asignar los nodos, devuelve resultados de memoria perdida nulos, como se aprecia en las figuras \ref{fig:syclvcudaindirectlybyseeds}, \ref{fig:syclvcudaindirectlybysteps}, \ref{fig:syclvcudadeflostbyseeds} y \ref{fig:syclvcudadeflostbysteps}, donde no sigue el patrón de su contraparte en AMD, a pesar de ser exactamente la misma implementación.
+
+Sobra destacar que el rendimiento en general del algoritmo en ambas plataformas es masivamente peor en contraste con Exadell, donde tanto SYCL en Felix como CUDA, tienen tiempos de ejecución superiores a los 1000ms, incluso superando los 3500ms para SYCL.
+
+En adición, la arquitectura de 2015 de la GTX Titan X, puede intervenir como un causante del aumento del tiempo de ejecución.
+
+

@@ -13,14 +13,14 @@ Esta primera fase se basó en el análisis de la fuente de código inicial provi
 	\itemsep-2mm
 	\item Recopilación de datos de entrada de tamaño variable para pruebas.
 	\item Implementación del algoritmo RK4 en CUDA.
-	\item Implementación del algoritmo RK4 en SYCL.
+	\item Implementación del algoritmo RK4 en SYCL y HIP.
 \end{enumerate}
 
 \subsubsection*{Productos}
 
 \begin{enumerate}
 	\itemsep-2mm
-	\item Implementaciones del algoritmo RK4 para visualización de Streamlines, Streaklines y Pathlines en los siguientes estándares: CUDA, HIP, oneAPI (SYCL*\footnote{Denominación que otorga Intel a su uso de SYCL, pues es una extensión del mismo}) y SYCL
+	\item Implementaciones del algoritmo RK4 para visualización de Streamlines, Streaklines y Pathlines en los siguientes estándares: CUDA, HIP y SYCL
 	\item Evaluación de los posibles lenguajes de programación para la implementación.
 \end{enumerate}
 
@@ -50,11 +50,7 @@ La segunda fase consistió de la creación de ambientes controlados donde se eje
 
 \subsection{Recopilación de resultados}
 
-Durante la tercera fase del proyecto, se buscó determinar e implementar cómo se realiza la comparación entre el estado de la arquitectura obtenido durante la auto-descripción de la misma y el objetivo establecido. Así mismo, y con el fin de reportar a los administradores de los sistemas, también fue necesario definir los \textit{niveles} de similitud entre las 2 arquitecturas.
-
-Durante la tercera fase y última fase, se compilarán los resultados en un formato adecuado para su análisis, y se retroalimentarán los resultados obtendidos para concluir el trabajo de grado.
-
-Durante la tercera y última fase, se compilaron y organizaron los resultados en formatos csv usando Python,se realizaron gráficas que muestran las diferencias entre los 4 estándares en las métricas obtenidas. De la misma forma, se incluyó el aspecto cualitativo de la dificultad de su uso, dadas las condiciones del hardware y software durante el desarrollo de la investigación como punto de comparación entre los estándares.
+Durante la tercera y última fase, se compilaron y organizaron los resultados en formatos csv usando Python, se realizaron gráficas que muestran las diferencias entre los 4 estándares en las métricas obtenidas. De la misma forma, se incluyó el aspecto cualitativo de la dificultad de su uso, dadas las condiciones del hardware y software durante el desarrollo de la investigación como punto de comparación entre los estándares.
 
 \subsubsection*{Actividades}
 

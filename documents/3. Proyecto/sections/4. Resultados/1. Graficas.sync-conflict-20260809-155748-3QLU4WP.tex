@@ -1,0 +1,156 @@
+\subsection{Procesamiento de resultados de prueba}
+
+Tras recopilar los datos de ejecución, se procesaron los datos obtenidos para ser visualizados de manera gráfica e intuitiva. En primera instancia, pera los datos correspondientes al tiempo de ejecución contrastado contra el número de seeds y de steps, se agruparon estos datos por dupla de seeds y steps, se promediaron y almacenaron en una tabla con todas las combinaciones posibles de estas duplas. Con estos datos, se separaron en sus dos pruebas, aquella en la que varía nsteps y en la que varía nseeds, obteniendo las siguientes gráficas:
+
+
+\begin{figure}[H]
+	\centering
+	\caption{\\SYCL v HIP, para nsteps constantes}
+	\label{fig:SYCLvHIPSteps}
+	\includegraphics[width=0.6\linewidth]{images/syclvhipsteps.png}
+	\vspace{-4mm}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{\\SYCL v HIP, para nseeds constantes}
+	\label{fig:SYCLvHIPSeeds}
+	\includegraphics[width=0.6\linewidth]{images/syclvhipseeds.png}
+	\vspace{-4mm}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{\\SYCL v CUDA, para nsteps constantes}
+	\label{fig:SYCLvCUDASteps}
+	\includegraphics[width=0.6\linewidth]{images/cudavsyclseeds.png}
+	\vspace{-4mm}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\caption{\\SYCL v CUDA, para nseeds constantes}
+	\label{fig:SYCLvCUDASeeds}
+	\includegraphics[width=0.6\linewidth]{images/cudavsyclsteps.png}
+	\vspace{-4mm}
+\end{figure}
+
+
+
+Ahora bien, se realizó el mismo procesamiento para los resultados obtenidos durante el análisis de memoria usando valgrind, agrupando los resultados por nsteps y nseeds, y se promediaron los resultados. Se obtuvo un total de 8 gráficas por comparación de GPU, en total entre ambas GPU, 16 gráficas:
+
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v HIP para nsteps constantes}
+	\label{fig:syclvhipheapbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipheapbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v HIP para nseeds constantes}
+	\label{fig:syclvhipheapbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipheapbysteps.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en frees+allocs) en SYCL v HIP para nsteps constantes}
+	\label{fig:syclvhipheapfreesbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipheapfreesbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v HIP para nseeds constantes}
+	\label{fig:syclvhipheapfreesbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipheapfreesbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria indirectamente perdida en SYCL v HIP para nsteps constantes}
+	\label{fig:syclvhipindirectlybyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipindirectlybyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria indirectamente perdida en SYCL v HIP para nseeds constantes}
+	\label{fig:syclvhipindirectlybysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipindirectlybysteps.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria perdida en SYCL v HIP para nsteps constantes}
+	\label{fig:syclvhipdeflostbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipdeflostbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria perdida en SYCL v HIP para nseeds constantes}
+	\label{fig:syclvhipdeflostbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvhipdeflostbysteps.png}
+	\vspace{-4mm}
+\end{figure}
+
+
+
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v CUDA para nsteps constantes}
+	\label{fig:syclvcudaheapbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaheapbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v CUDA para nseeds constantes}
+	\label{fig:syclvcudaheapbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaheapbysteps.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en frees+allocs) en SYCL v CUDA para nsteps constantes}
+	\label{fig:syclvcudaheapfreesbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaheapfreesbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Uso del heap (en bytes) en SYCL v CUDA para nseeds constantes}
+	\label{fig:syclvcudaheapfreesbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaheapfreesbysteps.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria indirectamente perdida en SYCL v CUDA para nsteps constantes}
+	\label{fig:syclvcudaindirectlybyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaindirectlybyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria indirectamente perdida en SYCL v CUDA para nseeds constantes}
+	\label{fig:syclvcudaindirectlybysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudaindirectlybysteps.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria perdida en SYCL v CUDA para nsteps constantes}
+	\label{fig:syclvcudadeflostbyseeds}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudadeflostbyseeds.png}
+	\vspace{-4mm}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\caption{\\Memoria perdida en SYCL v CUDA para nseeds constantes}
+	\label{fig:syclvcudadeflostbysteps}
+	\includegraphics[width=0.4\linewidth]{images/syclvcudadeflostbysteps.png}
+	\vspace{-4mm}
+\end{figure}

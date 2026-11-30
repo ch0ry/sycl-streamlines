@@ -2,27 +2,26 @@
 
 \textbf{Título:} \tit\footnote{Trabajo de Investigación}
 
-\textbf{Autor:} \nam\footnote{\fac.\ \esc.\\ Director: \tdir\ \dir}
+\textbf{Autores:} \nam, \namB\footnote{\fac.\ \esc.\\ Director: MSc. \ \dir}
 
-\textbf{Palabras clave:} { Computación Autonómica, Internet de las cosas, Adaptabilidad, \\Arquitecturas Software, Lenguajes de Descripción de Arquitecturas, Smart Campus }
+\textbf{Palabras clave:} { Computación Heterogénea, Dinámica de Fluidos Computacional, \\ Computación de Alto Rendimiento, SYCL, CUDA }
 
 \textbf{Descripción:}
 
-La complejidad de los sistemas computacionales tiene origen en diversos factores. El aumento de la cantidad de dispositivos que los componen; junto con las condiciones variables de sus entornos de ejecución; dificultan la administración de los sistemas computacionales. Algunos de los sistemas que se ven afectados por esta complejidad, suelen ser los sistemas IoT, entre ellos los conocidos como Smart Campus. En este trabajo de investigación, se propone una implementación, para la plataforma IoT Smart Campus UIS, basada en los principios de computación autonómica, con el fin de reducir la complejidad de la administración de las aplicaciones desarrollándose sobre esta. Para lograrlo, se inicia definiendo una notación que permite la declaración de las arquitecturas objetivo; segundo, se diseña e implementa un mecanismo responsable del monitoreo de la plataforma al igual una manera de establecer las diferencias entre el estado objetivo y el de referencia; Posteriormente, se implementa una serie de mecanismos para modificar el estado actual de la arquitectura; finalmente, se lleva a cabo la validación de la implementación para evaluar su capacidad para reducir las diferencias entre el estado objetivo y el estado presente.
+La visualización de campos de flujo haciendo uso de herramientas propias de la mecánica de fluidos que son fundamentales para visualizar y describir el movimiento de un fluido (streamlines, streaklines o pathlines), implica un elevado coste computacional, especialmente cuando se utilizan métodos de integración numérica que tienen alto coste, como por ejemplo Runge-Kutta de cuarto orden (RK4). Estas implementaciones se han desarrollado en su mayoría con tecnologías propietarias como CUDA, lo que provoca una pérdida de portabilidad en entornos heterogéneos. En este sentido, este artículo presenta un estudio experimental del uso de SYCL como modelo de programación portable, haciendo comparaciones con implementaciones en CUDA y HIP. Para ello, se miden diferentes métricas como el tiempo de ejecución y el uso de memoria en diferentes configuraciones del problema variando el número de semillas y el número de iteraciones. Los resultados muestran que SYCL tiene ventajas en portabilidad pero también hay diferencias con implementaciones nativas que se aprecian bajo escenarios con elevada carga computacional. Este trabajo tiene como utilidad principal el poder analizar el comportamiento de modelos portables en aplicaciones de alto rendimiento y con esto evidenciar las posibilidades de considerarlos como alternativa en computación heterogénea.
 
 \newpage
 
 \section*{Abstract}
 
-\textbf{Title:} {Self-adaptive software architecture mechanisms for the Smart Campus\\UIS platform}\footnote{Research Work}
+\textbf{Title:} {Experimental study on the impact of SYCL usage in the calculation of Streamlines, Streaklines and Pathlines}\footnote{Research Work}
 
-\textbf{Autor:} \nam\footnote{Faculty of Physics-Mechanics Engineering. School of Systems Engineering and Computer
-	Science.\\ Advisor: \tdir\ \dir }
+\textbf{Authors:} \nam, \namB\footnote{Faculty of Physics-Mechanics Engineering. School of Systems Engineering and Computer
+	Science.\\ Advisor: MSc. \ \dir }
 
-\textbf{Palabras clave:} { Autonomic Computing, Internet of Things, Adaptability, \\Software Architecture, Architecture Description Languages, Smart Campus }
+\textbf{Keywords:} { Heterogeneous Computing, Computational Fluid Dynamics, \\ High Performance Computing, SYCL, CUDA }
 
-\textbf{Descripción:}
+\textbf{Description:}
 
-The complexity of computational systems originates from various factors. The increase in the number of devices that compose them, along with the variable conditions of their execution environments, makes the administration of computational systems challenging. Some of the systems affected by this complexity are often IoT systems, including those known as Smart Campus. In this research work, an implementation is proposed for the IoT Smart Campus UIS platform based on the principles of autonomic computing, aiming to reduce the complexity of managing applications developed on it. To achieve this, it begins by defining a notation that allows the declaration of target architectures. Second, a mechanism for monitoring the platform is designed and implemented, along with a way to establish differences between the target state and the reference state. Subsequently, a series of mechanisms are implemented to modify the current state of the architecture. Finally, the implementation is validated to assess its ability to reduce differences between the target state and the present state.
-
+The visualization of flow fields using tools from fluid mechanics, which are fundamental for visualizing and describing fluid motion (streamlines, streaklines, and pathlines), involves a high computational cost, especially when numerical integration methods with high complexity are used, such as the fourth-order Runge-Kutta (RK4) method. These implementations have mostly been developed using proprietary technologies such as CUDA, which leads to a loss of portability in heterogeneous environments. In this sense, this work presents an experimental study on the use of SYCL as a portable programming model, making comparisons with implementations in CUDA and HIP. To this end, different metrics such as execution time and memory usage are measured under different problem configurations, varying the number of seeds and the number of iterations. The results show that SYCL has advantages in portability, but there are also differences with native implementations that become evident under scenarios with high computational load. The main usefulness of this work is to analyze the behavior of portable models in high-performance applications and, with this, to provide evidence of the possibility of considering them as an alternative in heterogeneous computing.
 \newpage

@@ -1,4 +1,4 @@
-#include "nrrd_field.h"
+#include "hdf5_field.h"
 
 #include <thrust/device_vector.h>
 #include <thrust/host_vector.h>
@@ -273,7 +273,7 @@ int main(int argc, char *argv[]) {
   // vtp.
 
   // load input field
-  nrrd_field field("data/jet4_0.486_v.nrrd");
+  hdf5_field field("data/jet4_0.486_v.nrrd");
 
   // Here is where the fun begins anew.  We must creste a page-locked host
   // vector, so, apparently, the way to do it is using a pinned_allocator this

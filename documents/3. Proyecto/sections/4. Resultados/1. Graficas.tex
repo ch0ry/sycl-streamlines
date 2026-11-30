@@ -1,0 +1,126 @@
+\subsection{Procesamiento de resultados de prueba}
+
+Tras recopilar los datos de ejecución, se procesaron los datos obtenidos para ser visualizados de manera gráfica e intuitiva. En primera instancia, pera los datos correspondientes al tiempo de ejecución contrastado contra el número de seeds y de steps, se agruparon estos datos por dupla de seeds y steps, se promediaron y almacenaron en una tabla con todas las combinaciones posibles de estas duplas. Con estos datos, se separaron en sus dos pruebas, aquella en la que varía nsteps y en la que varía nseeds, obteniendo las siguientes gráficas:
+
+\begin{figure}[H]
+	% \centering
+	\subfloat[(AMD MI210 Instinct) SYCL v HIP, para nsteps constantes]{
+		\label{subfig:SYCLvHIPSteps}
+		\includegraphics[width=.48\linewidth]{images/syclvhipsteps.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) SYCL v HIP, para nseeds constantes]{
+		\label{subfig:SYCLvHIPSeeds}
+		\includegraphics[width=.48\linewidth]{images/syclvhipseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) SYCL v CUDA, para nsteps constantes]{
+		\label{subfig:SYCLvCUDASteps}
+		\includegraphics[width=.48\linewidth]{images/cudavsyclseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) SYCL v CUDA, para nseeds constantes]{
+		\label{subfig:SYCLvCUDASeeds}
+		\includegraphics[width=.48\linewidth]{images/cudavsyclsteps.png}
+	}
+	% \vspace{-4mm}
+\end{figure}
+
+
+Ahora bien, se realizó el mismo procesamiento para los resultados obtenidos durante el análisis de memoria usando valgrind, agrupando los resultados por nsteps y nseeds, y se promediaron los resultados. Se obtuvo un total de 8 gráficas por comparación de GPU, en total entre ambas GPU, 16 gráficas:
+
+\begin{figure}[H]
+
+	\subfloat[(AMD MI210 Instinct) Uso del heap (en bytes) en SYCL v HIP para nsteps constantes]{
+		\label{subfig:syclvhipheapbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipheapbyseeds.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Uso del heap (en bytes) en SYCL v HIP para nseeds constantes]{
+		\label{subfig:syclvhipheapbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipheapfreesbyseeds.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Uso del heap (en frees+allocs) en SYCL v HIP para nsteps constantes]{
+		\label{subfig:syclvhipheapfreesbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipheapbyseeds.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Uso del heap (en bytes) en SYCL v HIP para nseeds constantes]{
+		\label{subfig:syclvhipheapfreesbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipheapfreesbyseeds.png}
+	}
+\end{figure}
+
+\begin{figure}[H]
+	\subfloat[(AMD MI210 Instinct) Memoria indirectamente perdida en SYCL v HIP para nsteps constantes]{
+		\label{subfig:syclvhipindirectlybyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipindirectlybyseeds.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Memoria indirectamente perdida en SYCL v HIP para nseeds constantes]{
+		\label{subfig:syclvhipindirectlybysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipindirectlybysteps.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Memoria perdida en SYCL v HIP para nsteps constantes]{
+		\label{subfig:syclvhipdeflostbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipdeflostbyseeds.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Memoria perdida en SYCL v HIP para nseeds constantes]{
+		\label{subfig:syclvhipdeflostbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvhipdeflostbysteps.png}
+	}
+
+\end{figure}
+
+\begin{figure}[H]
+
+	\subfloat[(NVIDIA GTX Titan X) Uso del heap (en bytes) en SYCL v CUDA para nsteps constantes]{
+		\label{subfig:syclvcudaheapbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaheapbyseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Uso del heap (en bytes) en SYCL v CUDA para nseeds constantes]{
+		\label{subfig:syclvcudaheapbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaheapbysteps.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Uso del heap (en frees+allocs) en SYCL v CUDA para nsteps constantes]{
+		\label{subfig:syclvcudaheapfreesbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaheapfreesbyseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Uso del heap (en frees+allocs) en SYCL v CUDA para nseeds constantes]{
+		\label{subfig:syclvcudaheapfreesbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaheapfreesbysteps.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Memoria indirectamente perdida en SYCL v CUDA para nsteps constantes]{
+		\label{subfig:syclvcudaindirectlybyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaindirectlybyseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Memoria indirectamente perdida en SYCL v CUDA para nseeds constantes]{
+		\label{subfig:syclvcudaindirectlybysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudaindirectlybysteps.png}
+	}
+
+\end{figure}
+
+\begin{figure}[H]
+
+	\subfloat[(NVIDIA GTX Titan X) Memoria perdida en SYCL v CUDA para nsteps constantes]{
+		\label{subfig:syclvcudadeflostbyseeds}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudadeflostbyseeds.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Memoria perdida en SYCL v CUDA para nseeds constantes]{
+		\label{subfig:syclvcudadeflostbysteps}
+		\includegraphics[width=0.48\linewidth]{images/syclvcudadeflostbysteps.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Análisis Roofline en CUDA]{
+		\label{subfig:nvidia-cuda-roofline}
+		\includegraphics[width=0.48\linewidth]{images/nvidia-cuda-roofline.png}
+	}\hfill
+	\subfloat[(NVIDIA GTX Titan X) Análisis Roofline en SYCL]{
+		\label{subfig:nvidia-sycl-roofline}
+		\includegraphics[width=0.48\linewidth]{images/nvidia-sycl-roofline.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Análisis Roofline en HIP]{
+		\label{subfig:amd-hip-roofline}
+		\includegraphics[width=0.48\linewidth]{images/amd-hip-roofline.png}
+	}\hfill
+	\subfloat[(AMD MI210 Instinct) Análisis Roofline en SYCL]{
+		\label{subfig:amd-sycl-roofline}
+		\includegraphics[width=0.48\linewidth]{images/amd-sycl-roofline.png}
+	}
+
+
+\end{figure}
